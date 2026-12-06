@@ -84,11 +84,6 @@ All travel bounds and probe coordinates follow Marlin's stock Ender 3 Neo physic
 Pre-compiled `firmware.bin` builds are generated automatically on every update:
 
 1. Click the **Download Latest Firmware** badge at the top of this page (or open the **Actions** tab).
-2. Select the latest green **`Build SKR Mini E3 V3`** run.
-3. Scroll down to **Artifacts** and download **`SKR-Mini-E3-V3-Firmware`**.
-4. Extract the `.zip` archive to get your ready-to-flash **`firmware.bin`**.
-
-*(Note: You must be signed in to a GitHub account to download workflow artifacts.)*
 
 
 ---
