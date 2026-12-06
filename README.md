@@ -3,7 +3,7 @@
   <img src="docs/Kooshies-Logo.png" width="420" alt="Kooshies Logo" />
 </p>
 
-<h1 align="center">Ender 3 Neo — SKR Mini E3 V3.0 Marlin Firmware</h1>
+<h1 align="center">Ender 3 Neo + Sprite SE — SKR Mini E3 V3.0 Marlin Firmware</h1>
 
 <p align="center">
   <a href="/LICENSE"><img alt="GPL-3.0 License" src="https://img.shields.io/badge/License-GPLv3-blue.svg"></a>
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  Custom <strong>Marlin 2.1.x</strong> firmware for the <strong>Creality Ender 3 Neo</strong> upgraded with a <strong>BIGTREETECH SKR Mini E3 V3.0 (STM32G0B1RE)</strong> mainboard, 5-pin CR Touch auto bed leveling, calibrated physical bed geometry, and custom LCD boot &amp; status graphics.
+  Custom <strong>Marlin 2.1.x</strong> firmware for the <strong>Creality Ender 3 Neo + Sprite SE Extruder</strong> upgraded with a <strong>BIGTREETECH SKR Mini E3 V3.0 (STM32G0B1RE)</strong> mainboard, 5-pin CR Touch auto bed leveling, calibrated physical bed geometry, and custom LCD boot &amp; status graphics.
 </p>
 
 <p align="center">
@@ -29,6 +29,7 @@
 | Component | Configuration |
 | :--- | :--- |
 | **Printer Frame** | Creality Ender 3 Neo |
+| **Extruder** | Creality Sprite SE |
 | **Mainboard** | BIGTREETECH SKR Mini E3 V3.0 (`BOARD_BTT_SKR_MINI_E3_V3_0` / `02010301`) |
 | **MCU / Build Env** | STM32G0B1RET6 (`STM32G0B1RE_btt`) |
 | **Bed Leveling Probe** | 5-Pin Creality CR Touch (`PC14` Z-Probe port with internal pull-up) |
@@ -51,13 +52,14 @@ Configured for **`CR10_STOCKDISPLAY`**, this compiled firmware works out of the 
 
 ## 📐 Geometry & Probe Offsets
 
-All travel bounds and probe coordinates follow Marlin's stock Ender 3 Neo physical endstop positions and CR Touch bracket geometry. Increased bed leveling grid size for use with flexible build plates: 
+All travel bounds and probe coordinates follow Marlin's stock Ender 3 Neo physical endstop positions and CR Touch bracket geometry. Increased bed leveling grid size for use with flexible build plates. Configured for the Sprite SE Extruder: 
 
 * **Printable Bed Size:** `235 × 235 mm` (`X_BED_SIZE 235`, `Y_BED_SIZE 235`)
 * **Physical Endstop Offsets:** `X_MIN_POS -20`, `Y_MIN_POS -7`
 * **Z-Homing:** Probe-assisted Z-homing (`USE_PROBE_FOR_Z_HOMING` + `Z_SAFE_HOMING`)
 * **CR Touch Nozzle-to-Probe Offset:** `{ -39, -10, 0 }` *(adjust Z-offset via LCD Z-Offset Wizard)*
 * **Auto Bed Leveling:** `7 × 7` Bilinear Grid (`AUTO_BED_LEVELING_BILINEAR`) with `15 mm` probe margin
+* **Sprite SE Ready:** | Extruder E-Steps: 424.9 | Motor Current: 550mA | Filament Change Retraction: 50mm |
 
 
 ---
