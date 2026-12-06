@@ -231,7 +231,7 @@ void menu_backlash();
           return;
         #endif
     }
-    queue.inject(TS(F("M303 U1 E"), int(hid), F(" S"), tune_temp));
+    queue.inject(TS(F("M303 U1 E"), int(hid), F(" S"), tune_temp, F(" C8")));
     ui.return_to_status();
   }
 
