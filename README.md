@@ -100,10 +100,10 @@ Pre-compiled `firmware.bin` builds are generated automatically on every update:
 3. Wait ~15–20 seconds while the screen initializes. Once Marlin boots, verify on your PC that `firmware.bin` was renamed to **`FIRMWARE.CUR`**.
 4. On the printer LCD, navigate to **Configuration → Restore Defaults**, then **Store Settings**.
 5. Run your initial calibration sequence:
-   * **PID Autotune:** *Configuration → Advanced Settings → Temperature → PID Autotune E1 & Bed* → **Store Settings**
-   * **Bed Tramming:** *Motion → Bed Leveling → Bed Tramming*
-   * **Z-Offset:** *Configuration → Probe Z Offset → Z-Offset Wizard* → **Store Settings**
-   * **Mesh Leveling:** *Motion → Bed Leveling → Level Bed* → **Store Settings**
+   * **PID Autotune:** *Configuration → Advanced Settings → Temperature → Autotune Nozzle / Autotune Bed* → **Store Settings**
+   * **Bed Tramming:** *Level & CR Touch → Bed Tramming*
+   * **Bed Leveling:** *Level & CR Touch → Level Bed*
+   * **Z-Offset:** *Level & CR Touch → CR Touch Wizard* → **Store Settings**
 
 
 ---
