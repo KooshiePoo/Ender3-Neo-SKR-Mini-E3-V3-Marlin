@@ -95,7 +95,7 @@ namespace LanguageNarrow_en {
   LSTR MSG_SET_HOME_OFFSETS               = _UxGT("Set Home Offsets");
   LSTR MSG_HOME_OFFSETS_APPLIED           = _UxGT("Offsets Applied");
   LSTR MSG_PREHEAT_1                      = _UxGT("Heat Nozzle");
-  LSTR MSG_PREHEAT_1_H                    = _UxGT("Heat Nozzle ~";
+  LSTR MSG_PREHEAT_1_H                    = _UxGT("Heat Nozzle ~");
   LSTR MSG_PREHEAT_1_END                  = _UxGT("End Preheat");
   LSTR MSG_PREHEAT_1_END_E                = _UxGT("End Preheat ~");
   LSTR MSG_PREHEAT_1_ALL                  = _UxGT("Heat All");
