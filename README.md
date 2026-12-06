@@ -11,13 +11,14 @@
 </p>
 
 <p align="center">
-  Custom <strong>Marlin 2.1.x</strong> firmware for the <strong>Creality Ender 3 Neo</strong> upgraded with a <strong>BIGTREETECH SKR Mini E3 V3.0 (STM32G0B1RE)</strong> mainboard and <strong>CR Touch</strong>  bed leveling.<br>
-  **Features:**
-  **- Custom Graphics & UI:** New Logos, Better Menus, Better organized menus.
-  **- Faster homing & Accurate leveling:** Increased homing motor speeds to be faster but still safe. Bed leveling has been increased to a 7x7 grid for more accurate meshes with flexible buildplates.
-  **- Accurate PID Tuning:** PID Autotuning uses more cycles to get very accurate variables, Especially good for modded printers, Since stock values will be inaccurate.
-  **- Sprite SE Extruder Ready:** Download the "SpriteSE" release to have a working plug-n-play firmware for the Sprite SE Extruder. Decreased motor current for cooler running extruder motor.
+  Custom <strong>Marlin 2.1.x</strong> firmware for the <strong>Creality Ender 3 Neo</strong> upgraded with a <strong>BIGTREETECH SKR Mini E3 V3.0 (STM32G0B1RE)</strong> mainboard and <strong>CR Touch</strong> bed leveling.<br><br>
+  <strong>Features:</strong><br>
+  - <strong>Custom Graphics &amp; UI:</strong> New logos, better menus, and better organized menus.<br>
+  - <strong>Faster Homing &amp; Accurate Leveling:</strong> Increased homing motor speeds to be faster while staying safe, plus a 7&times;7 bed leveling grid for accurate meshes on flexible build plates.<br>
+  - <strong>Accurate PID Tuning:</strong> PID Autotuning runs 8 cycles for tighter thermal stability—especially helpful on modded printers where stock values are inaccurate.<br>
+  - <strong>Sprite SE Extruder Ready:</strong> Download the <code>Sprite-SE-Extruder</code> release for plug-and-play Sprite SE support (424.9 E-steps and reduced 550 mA motor current for cooler operation).
 </p>
+
 
 <p align="center">
 <strong>Ender 3 Neo:</strong><br>
