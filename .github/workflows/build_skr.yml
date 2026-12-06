@@ -39,7 +39,7 @@ jobs:
         if: github.ref == 'refs/heads/Sprite-SE-Extruder'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: Sprite-SE-Extruder
+          tag_name: Sprite-SE-Release
           name: Sprite Extruder SE Firmware Build
           files: .pio/build/STM32G0B1RE_btt/firmware.bin
           make_latest: false
