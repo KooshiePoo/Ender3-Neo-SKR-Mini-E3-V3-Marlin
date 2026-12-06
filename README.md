@@ -19,6 +19,8 @@
   <a href="https://github.com/KooshiePoo/Ender3-Neo-SKR-Mini-E3-V3-Marlin/releases/download/latest/firmware.bin">
     <img src="https://img.shields.io/badge/Download%20firmware.bin-Latest%20Release-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Download firmware.bin" />
   </a>
+</p>
+<p align="center">
 <strong>Ender 3 Neo + Sprite SE Extruder:</strong>
   <a href="https://github.com/KooshiePoo/Ender3-Neo-SKR-Mini-E3-V3-Marlin/releases/download/Sprite-SE-Extruder/firmware.bin">
     <img src="https://img.shields.io/badge/Download%20firmware.bin-Latest%20Release-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Download firmware.bin" />
