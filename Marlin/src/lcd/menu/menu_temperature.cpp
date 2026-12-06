@@ -80,7 +80,7 @@
 
     // Set editable.int8 to the Material index before entering this menu
     // because MenuItemBase::itemIndex will be re-used by PREHEAT_ITEMS
-    void menu_preheat_m() {
+     void menu_preheat_m() {
       const uint8_t m = editable.int8; // Don't re-use 'editable' in this menu
 
       START_MENU();
@@ -90,7 +90,6 @@
 
         #if HAS_HEATED_BED || HAS_HEATED_CHAMBER
           ACTION_ITEM_f(ui.get_preheat_label(m), MSG_PREHEAT_M, []{ _preheat_all(editable.int8, 0); });
-          ACTION_ITEM_f(ui.get_preheat_label(m), MSG_PREHEAT_M_END, do_preheat_end_m);
         #else
           ACTION_ITEM_f(ui.get_preheat_label(m), MSG_PREHEAT_M, do_preheat_end_m);
         #endif
@@ -114,9 +113,12 @@
         ACTION_ITEM_f(ui.get_preheat_label(m), MSG_PREHEAT_M_CHAMBER, []{ _preheat_chamber(editable.int8); });
       #endif
 
+      #if HOTENDS == 1 && (HAS_HEATED_BED || HAS_HEATED_CHAMBER)
+        ACTION_ITEM_f(ui.get_preheat_label(m), MSG_PREHEAT_M_END, do_preheat_end_m);
+      #endif
+
       END_MENU();
     }
-
   #endif // HAS_MULTI_HOTEND || HAS_HEATED_BED
 
 #endif // HAS_PREHEAT
