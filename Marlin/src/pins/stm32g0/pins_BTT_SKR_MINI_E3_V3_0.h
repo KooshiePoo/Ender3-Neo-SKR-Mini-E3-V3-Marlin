@@ -148,8 +148,16 @@
 //
 #define HEATER_0_PIN                        PC8   // "HE"
 #define HEATER_BED_PIN                      PC9   // "HB"
-#define FAN0_PIN                            PC6   // "FAN0"
-#define FAN1_PIN                            PB15   // "FAN1"
+#ifndef FAN0_PIN
+  #define FAN0_PIN  PC6   // Physical FAN0 = Main Part Cooling Fan
+#endif
+#ifndef FAN1_PIN
+  #define FAN1_PIN  PB15  // Physical FAN2 = Secondary Part Cooling Fan
+#endif
+#ifndef FAN2_PIN
+  #define FAN2_PIN  PC7   // Physical FAN1 = Controller Enclosure Fan
+#endif
+
 //#define FAN2_PIN                            PB15  // "FAN2"
 
 /**
