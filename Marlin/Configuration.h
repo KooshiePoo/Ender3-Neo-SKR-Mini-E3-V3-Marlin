@@ -149,7 +149,7 @@
 
 #define USE_PROBE_FOR_Z_HOMING
 #define BLTOUCH
-#define NOZZLE_TO_PROBE_OFFSET { -42, -10, 0 }
+#define NOZZLE_TO_PROBE_OFFSET { -39, -10, 0 }
 #define PROBING_TOOL 0
 #define PROBING_MARGIN 10
 #define XY_PROBE_FEEDRATE    (133*60)
@@ -184,14 +184,19 @@
 #define Y_HOME_DIR -1
 #define Z_HOME_DIR -1
 
-#define X_BED_SIZE 227
-#define Y_BED_SIZE 224
-#define X_MIN_POS -21
+// @section geometry
+// The size of the printable area
+#define X_BED_SIZE 235
+#define Y_BED_SIZE 235
+
+// Travel limits (linear=mm, rotational=°) after homing, corresponding to endstop positions.
+#define X_MIN_POS -20
 #define Y_MIN_POS -7
 #define Z_MIN_POS 0
 #define X_MAX_POS X_BED_SIZE
 #define Y_MAX_POS Y_BED_SIZE
 #define Z_MAX_POS 250
+
 
 #define MIN_SOFTWARE_ENDSTOPS
 #if ENABLED(MIN_SOFTWARE_ENDSTOPS)
@@ -233,7 +238,7 @@
 #endif
 
 #if ANY(AUTO_BED_LEVELING_LINEAR, AUTO_BED_LEVELING_BILINEAR)
-  #define GRID_MAX_POINTS_X 5
+  #define GRID_MAX_POINTS_X 7
   #define GRID_MAX_POINTS_Y GRID_MAX_POINTS_X
   #define EXTRAPOLATE_BEYOND_GRID
 #endif
