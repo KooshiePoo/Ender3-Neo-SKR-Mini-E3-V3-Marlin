@@ -29,6 +29,13 @@ jobs:
           name: Latest Firmware Build
           files: .pio/build/STM32G0B1RE_btt/firmware.bin
           make_latest: true
+          body: |
+            ### Ender 3 Neo + SKR Mini E3 V3.0 (Stock Extruder)
+            - **Built from commit:** `${{ github.sha }}`
+            - **Board / Probe:** BTT SKR Mini E3 V3.0 (`STM32G0B1RE`) + 5-Pin CR Touch (`7×7` Bilinear ABL)
+            - **Geometry:** `235 × 235 mm` bed | Endstop offsets `X -20, Y -7` | Probe offset `{ -39, -10, 0 }`
+            - **Extruder:** Stock Bowden (`93` E-steps/mm)
+            - **Post-Flash:** Run **Configuration → Restore Defaults**, **Store Settings**, then **CR Touch Wizard** & **Level Bed**
       - name: Publish Sprite SE Release
         if: github.ref == 'refs/heads/Sprite-SE-Extruder'
         uses: softprops/action-gh-release@v2
@@ -37,3 +44,10 @@ jobs:
           name: Sprite Extruder SE Firmware Build
           files: .pio/build/STM32G0B1RE_btt/firmware.bin
           make_latest: false
+          body: |
+            ### Ender 3 Neo + Sprite Extruder SE + SKR Mini E3 V3.0
+            - **Built from commit:** `${{ github.sha }}`
+            - **Board / Probe:** BTT SKR Mini E3 V3.0 (`STM32G0B1RE`) + 5-Pin CR Touch (`7×7` Bilinear ABL)
+            - **Extruder:** Creality Sprite SE Direct Drive (`424.9` E-steps/mm, `550 mA` `E0_CURRENT`, `50 mm` filament change unload)
+            - **Slicer Tip:** Lower retraction to **`0.8–1.2 mm` @ `35–45 mm/s`**.
+            - **Post-Flash:** Run **Configuration → Restore Defaults**, **Store Settings**, then **CR Touch Wizard** & **Level Bed**.
