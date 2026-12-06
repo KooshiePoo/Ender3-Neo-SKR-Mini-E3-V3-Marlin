@@ -255,10 +255,6 @@ void menu_main() {
   START_MENU();
   BACK_ITEM(MSG_INFO_SCREEN);
 
-  #if HAS_MEDIA && !defined(MEDIA_MENU_AT_TOP) && !HAS_MARLINUI_ENCODER
-    #define MEDIA_MENU_AT_TOP
-  #endif
-
   // Show "Attach" for drives that don't auto-detect media (yet)
   //#define ATTACH_WITHOUT_INSERT_SD
   #define ATTACH_WITHOUT_INSERT_USB
@@ -266,61 +262,12 @@ void menu_main() {
   // Show all "inserted" drives and mount as-needed
   #define SHOW_UNMOUNTED_DRIVES
 
-  /**
-   * Previously:
-   * - The "selected" media is mounted?
-   *   - [Run Auto Files]
-   *   - HAS_SD_DETECT:
-   *     - [Change Media] = M21 / M21S
-   *     - HAS_MULTI_VOLUME?
-   *       - [Attach USB Drive] = M21U
-   *   - ELSE:
-   *     - [Release Media] = M22
-   *   - [Select from Media] (or Password Gateway) >
-   *
-   * - The "selected" media is not mounted?
-   *   - HAS_SD_DETECT?
-   *     - [No Media] (does nothing)
-   *     - HAS_MULTI_VOLUME?
-   *       - [Attach SD Card] = M21S
-   *       - [Attach USB Drive] = M21U
-   *     - ELSE:
-   *       - [Attach Media] = M21
-   *
-   * Updated:
-   * - Something is mounted?
-   *   - [Run SD/USB Autofiles]
-   *   - [Release SD/USB] = M22
-   *   - [Select from SD/USB] (or Password Gateway) >
-   *
-   * - Something is inserted and SHOW_UNMOUNTED_DRIVES?
-   *   - [Select from SD/USB] (or Password Gateway) >
-   *
-   * - The "selected" Card is NOT DETECTED?
-   *   - Trust all media detect methods?
-   *     - [No Media] (does nothing)
-   *     - HAS_MULTI_VOLUME?
-   *       - [Attach SD Card] = M21S
-   *       - [Attach USB Drive] = M21U
-   *     - ELSE:
-   *       - [Attach SD Card/USB Drive] = M21
-   *
-   * Ideal:
-   * - Password Gateway?
-   *   - Use gateway passthroughs for all SD/USB Drive menu items...
-   *   - [Run SD Autofiles]
-   *   - [Run USB Autofiles]
-   *   - [Select from SD Card] (or Password Gateway) >
-   *   - [Select from USB Drive] (or Password Gateway) >
-   *   - [Eject SD Card/USB Drive]
-   */
   auto media_menu_items = [&]{
     #if HAS_MEDIA
       if (card_open) return;
 
       if (card_is_mounted) {
         #if ENABLED(MENU_ADDAUTOSTART)
-          // [Run AutoFiles] for mounted drive(s)
           if (card.isSDCardMounted())
             ACTION_ITEM(MSG_RUN_AUTOFILES_SD, card.autofile_begin);
           if (card.isFlashDriveMounted())
@@ -328,7 +275,6 @@ void menu_main() {
         #endif
 
         #if ENABLED(TFT_COLOR_UI)
-          // Menu display issue on item removal with multi language selection menu
           #define M22_ITEM(T) do{ \
             ACTION_ITEM(T, []{ \
               queue.inject(F("M22")); menuTopIndex -= (menuTopIndex > 0); ui.refresh(); \
@@ -338,13 +284,11 @@ void menu_main() {
           #define M22_ITEM(T) GCODES_ITEM(T, F("M22"))
         #endif
 
-        // [Release Media] for mounted drive(s)
         if (card.isSDCardMounted())
           M22_ITEM(MSG_RELEASE_SD);
         if (card.isFlashDriveMounted())
           M22_ITEM(MSG_RELEASE_USB);
 
-        // [Select from SD/USB] (or Password First)
         if (card.isSDCardMounted())
           SUBMENU(MSG_MEDIA_MENU_SD, MEDIA_MENU_GATEWAY);
         else if (TERN0(SHOW_UNMOUNTED_DRIVES, card.isSDCardInserted()))
@@ -356,23 +300,21 @@ void menu_main() {
           SUBMENU(MSG_MEDIA_MENU_USB, MEDIA_MENU_GATEWAY_USB);
       }
       else {
-        // NOTE: If the SD Card has no SD_DETECT it will always appear to be "inserted"
         const bool att_sd  = ENABLED(ATTACH_WITHOUT_INSERT_SD)  || card.isSDCardInserted(),
                    att_usb = ENABLED(ATTACH_WITHOUT_INSERT_USB) || card.isFlashDriveInserted();
         if (!att_sd && !att_usb) {
-          ACTION_ITEM(MSG_NO_MEDIA, nullptr);                 // [No Media]
+          ACTION_ITEM(MSG_NO_MEDIA, nullptr);
         }
         else {
           #if ENABLED(SHOW_UNMOUNTED_DRIVES)
-            // [Select from SD/USB] (or Password First)
             if (card.isSDCardInserted())
               SUBMENU(MSG_MEDIA_MENU_SD, MEDIA_MENU_GATEWAY_SD);
             if (card.isFlashDriveInserted())
               SUBMENU(MSG_MEDIA_MENU_USB, MEDIA_MENU_GATEWAY_USB);
           #else
             #define M21(T) F("M21" TERN_(HAS_MULTI_VOLUME, T))
-            if (att_sd)  GCODES_ITEM(MSG_ATTACH_SD,  M21("S")); // M21 S - [Attach SD Card]
-            if (att_usb) GCODES_ITEM(MSG_ATTACH_USB, M21("U")); // M21 U - [Attach USB Drive]
+            if (att_sd)  GCODES_ITEM(MSG_ATTACH_SD,  M21("S"));
+            if (att_usb) GCODES_ITEM(MSG_ATTACH_USB, M21("U"));
           #endif
         }
       }
@@ -405,12 +347,6 @@ void menu_main() {
     #endif
   }
   else {
-
-    // SD Card / Flash Drive
-    #if ENABLED(MEDIA_MENU_AT_TOP)
-      INJECT_MENU_ITEMS(media_menu_items());
-    #endif
-
     if (TERN0(MACHINE_CAN_PAUSE, marlin.printingIsPaused()))
       ACTION_ITEM(MSG_RESUME_PRINT, ui.resume_print);
 
@@ -422,8 +358,15 @@ void menu_main() {
       SUBMENU(MSG_PREHEAT_CUSTOM, menu_preheat_only);
     #endif
 
+    // 1. Motion
     SUBMENU(MSG_MOTION, menu_motion);
 
+    // 2. Temperature
+    #if HAS_TEMPERATURE
+      SUBMENU(MSG_TEMPERATURE, menu_temperature);
+    #endif
+
+    // 3. Probe & Level
     #if ANY(HAS_LEVELING, HAS_BED_PROBE, ASSISTED_TRAMMING_WIZARD, LCD_BED_TRAMMING)
       SUBMENU(MSG_PROBE_AND_LEVEL, menu_probe_level);
     #endif
@@ -433,6 +376,7 @@ void menu_main() {
     SUBMENU(MSG_CUTTER(MENU), STICKY_SCREEN(menu_spindle_laser));
   #endif
 
+  // 4. Change Filament
   #if ENABLED(ADVANCED_PAUSE_FEATURE)
     #if E_STEPPERS == 1 && DISABLED(FILAMENT_LOAD_UNLOAD_GCODES)
       YESNO_ITEM(MSG_FILAMENTCHANGE, menu_change_filament, nullptr, GET_TEXT_F(MSG_FILAMENTCHANGE), (const char *)nullptr, F("?"));
@@ -441,9 +385,15 @@ void menu_main() {
     #endif
   #endif
 
-  #if HAS_TEMPERATURE
-    SUBMENU(MSG_TEMPERATURE, menu_temperature);
-  #endif
+  // During active prints, keep Temperature accessible below Change Filament
+  if (busy) {
+    #if HAS_TEMPERATURE
+      SUBMENU(MSG_TEMPERATURE, menu_temperature);
+    #endif
+  }
+
+  // 5. SD Card Options
+  if (!busy) INJECT_MENU_ITEMS(media_menu_items());
 
   #if HAS_POWER_MONITOR
     SUBMENU(MSG_POWER_MONITOR, menu_power_monitor);
@@ -454,11 +404,10 @@ void menu_main() {
   #endif
 
   #if ENABLED(MMU_MENUS)
-    // MMU3 can show print stats which can be useful during
-    // the print, so MMU menus are required for MMU3.
     if (TERN1(HAS_PRUSA_MMU2, !busy)) SUBMENU(MSG_MMU2_MENU, menu_mmu2);
   #endif
 
+  // 6. Configuration
   SUBMENU(MSG_CONFIGURATION, menu_configuration);
 
   #if ENABLED(CUSTOM_MENU_MAIN)
@@ -479,9 +428,6 @@ void menu_main() {
     EDIT_ITEM(bool, MSG_CASE_LIGHT, &caselight.on, caselight.update_enabled);
   #endif
 
-  //
-  // Switch power on/off
-  //
   #if ENABLED(PSU_CONTROL)
     if (powerManager.psu_on)
       #if ENABLED(PS_OFF_CONFIRM)
@@ -495,11 +441,6 @@ void menu_main() {
       #endif
     else
       GCODES_ITEM(MSG_SWITCH_PS_ON, F("M80"));
-  #endif
-
-  // SD Card / Flash Drive
-  #if DISABLED(MEDIA_MENU_AT_TOP)
-    if (!busy) INJECT_MENU_ITEMS(media_menu_items());
   #endif
 
   #if HAS_SERVICE_INTERVALS
@@ -546,6 +487,7 @@ void menu_main() {
     });
   #endif
 
+  // 7. About Printer
   #if ENABLED(LCD_INFO_MENU)
 
     SUBMENU(MSG_INFO_MENU, menu_info);
@@ -557,7 +499,6 @@ void menu_main() {
       SKIP_ITEM();
       SKIP_ITEM();
     #endif
-    // Game sub-menu or the individual game
     {
       SUBMENU(
         #if HAS_GAME_MENU
