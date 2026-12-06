@@ -313,7 +313,6 @@
 #define INDIVIDUAL_AXIS_HOMING_MENU
 #define SPEAKER
 #define CR10_STOCKDISPLAY
-#define SHOW_BOOTSCREEN
 // Show the bitmap in Marlin/_Bootscreen.h on startup.
 #define SHOW_CUSTOM_BOOTSCREEN
 // Show the bitmap in Marlin/_Statusscreen.h on the status screen.
