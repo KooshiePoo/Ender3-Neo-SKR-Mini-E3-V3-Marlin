@@ -29,3 +29,11 @@ jobs:
           name: Latest Firmware Build
           files: .pio/build/STM32G0B1RE_btt/firmware.bin
           make_latest: true
+      - name: Publish Sprite SE Release
+        if: github.ref == 'refs/heads/Sprite-SE-Extruder'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: Sprite-SE-Extruder
+          name: Sprite Extruder SE Firmware Build
+          files: .pio/build/STM32G0B1RE_btt/firmware.bin
+          make_latest: false
