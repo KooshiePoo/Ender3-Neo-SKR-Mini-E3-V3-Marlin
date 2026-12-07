@@ -1,3 +1,7 @@
+#For use with Creality Slicer 4.8.2, Untested with any other slicer.
+#Download the script and place it in your slicer installation folder, something like: C:\Program Files\Creality Slicer 4.8.2\plugins\PostProcessingPlugin\scripts
+#Restart slicer, click "Extensions" - "Post Processing" - "Modify G-Code" - Add a script - "Staged Dual Cooling Fans (0-50% P0, 50-100% P1)
+#Script will slice with both fans in mind, 25% slicer speed = 1 fan at 50%, 50% slicer speed = 1 fan at 100%, 100% slicer speed = 2 fans at 100% etc.
 import re
 from ..Script import Script
 
