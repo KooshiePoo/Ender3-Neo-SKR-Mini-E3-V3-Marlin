@@ -19,6 +19,7 @@
   - <strong>Sprite SE Extruder Ready:</strong> Download the <code>Sprite-SE-Extruder</code> release for plug-and-play Sprite SE support (424.9 E-steps and reduced 550 mA motor current for cooler operation).
 </p>
 
+
 <p align="center">
 <strong>Ender 3 Neo:</strong><br>
   <a href="https://github.com/KooshiePoo/Ender3-Neo-SKR-Mini-E3-V3-Marlin/releases/download/latest/firmware.bin">
