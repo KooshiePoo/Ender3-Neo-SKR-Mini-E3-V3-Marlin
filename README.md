@@ -75,7 +75,7 @@ Configured for **`CR10_STOCKDISPLAY`**, this compiled firmware works out of the 
 > **Search:** `M106 S(\d+)` → **Replace:** `M106 P0 S\1\nM106 P1 S\1`
 
 > **Staged Dual-Fan Script (`0–50%` Fan 1 → `50–100%` Fan 2):** Want the first half of your slicer's fan slider (`0–50%`) to ramp **Main Fan (`P0`)** from `0–100%` and the second half (`50–100%`) to ramp **Secondary Fan (`P1`)** from `0–100%`?  
-> 1. Download **[`StagedDualFans.py`](StagedDualFans.py)** from the main directory of the **`Dual-Part-Cooling-Fans`** or **`Dual-Part-Cooling-Fans-Sprite-SE`** branch.  
+> 1. Download **[`StagedDualFans.py`](docs/StagedDualFans.py)** from the `docs/` folder of the **`Dual-Part-Cooling-Fans`** or **`Dual-Part-Cooling-Fans-Sprite-SE`** branch.  
 > 2. Drop it into your slicer's post-processing scripts folder (e.g., `Creality Slicer 4.8.2\plugins\PostProcessingPlugin\scripts\` or `%APPDATA%\cura\<version>\scripts\`) and restart the slicer.  
 > 3. Enable **Staged Dual Cooling Fans (0-50% P0, 50-100% P1)** under **Extensions → Post Processing → Modify G-Code**.
 
