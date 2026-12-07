@@ -71,8 +71,13 @@ Configured for **`CR10_STOCKDISPLAY`**, this compiled firmware works out of the 
 | **`FAN1`** | `PC7` | **Hotend Heatsink Fan** *(Auto > 50°C)* | **Controller Enclosure Fan** *(Auto when active)* |
 | **`FAN2`** | `PB15` | **Controller Enclosure Fan** *(Auto when active)* | **Secondary Part Cooling Fan** (`M106 P1` / *Fan Speed 2*) |
 
-> **Dual Part-Fan Slicer Tip:** For slicers that only output single-fan commands (`M106 S...`), add a post-processing **Search & Replace** script using Regular Expressions:  
+> **Dual Part Cooling Fan Script For Creality Slicer 4.8 (Synced Mode):** Made for creality slicer 4.8, It allows for 2 part cooling fans to be used in sequence, Set cooling fan to 50% in the slicer, and the first cooling fan will run at 100%, Set cooling fan to 100% in the slicer, and the second fan will run at 100% as well. For 50% fan speed on only 1 fan, set to 25% in slicer etc. To download
 > **Search:** `M106 S(\d+)` → **Replace:** `M106 P0 S\1\nM106 P1 S\1`
+
+> **Staged Dual-Fan Script (`0–50%` Fan 1 → `50–100%` Fan 2):** Want the first half of your slicer's fan slider (`0–50%`) to ramp **Main Fan (`P0`)** from `0–100%` and the second half (`50–100%`) to ramp **Secondary Fan (`P1`)** from `0–100%`?  
+> 1. Download **[`StagedDualFans.py`](docs/StagedDualFans.py)** from the `docs/` folder of the **`Dual-Part-Cooling-Fans`** or **`Dual-Part-Cooling-Fans-Sprite-SE`** branch.  
+> 2. Drop it into your slicer's post-processing scripts folder (e.g., `Creality Slicer 4.8.2\plugins\PostProcessingPlugin\scripts\` or `%APPDATA%\cura\<version>\scripts\`) and restart the slicer.  
+> 3. Enable **Staged Dual Cooling Fans (0-50% P0, 50-100% P1)** under **Extensions → Post Processing → Modify G-Code**.
 
 <img src="miniE3-v30-pinout.jpg" width="500" alt="Wiring Diagram" /> <img src="miniE3-v30-pinout dual.jpg" width="500" alt="Wiring Diagram" />
 
@@ -83,7 +88,6 @@ Configured for **`CR10_STOCKDISPLAY`**, this compiled firmware works out of the 
 * **Stepper Motors (`X`, `Y`, `Z`, `E0`):** Stock Creality motor cables plug directly into their matching board headers (no wire swapping required, including with the **Sprite Extruder SE** extension cable).
 
 ---
-
 
 ## 📐 Geometry & Probe Offsets
 
