@@ -13,10 +13,10 @@
 <p align="center">
   Custom <strong>Marlin 2.1.x</strong> firmware for the <strong>Creality Ender 3 Neo</strong> upgraded with a <strong>BIGTREETECH SKR Mini E3 V3.0 (STM32G0B1RE)</strong> mainboard and <strong>CR Touch</strong>  bed leveling.<br>
   **Features:**
-  **- Custom Graphics & UI:** New Logos, Better Menus, Better organized menus.
-  **- Faster homing & Accurate leveling:** Increased homing motor speeds to be faster but still safe. Bed leveling has been increased to a 7x7 grid for more accurate meshes with flexible buildplates.
-  **- Accurate PID Tuning:** PID Autotuning uses more cycles to get very accurate variables, Especially good for modded printers, Since stock values will be inaccurate.
-  **- Sprite SE Extruder Ready:** Download the "SpriteSE" release to have a working plug-n-play firmware for the Sprite SE Extruder. Decreased motor current for cooler running extruder motor.
+  ** - Custom Graphics & UI:** New Logos, Better Menus, Better organized menus.
+  ** - Faster homing & Accurate leveling:** Increased homing motor speeds to be faster but still safe. Bed leveling has been increased to a 7x7 grid for more accurate meshes with flexible buildplates.
+  ** - Accurate PID Tuning:** PID Autotuning uses more cycles to get very accurate variables, Especially good for modded printers, Since stock values will be inaccurate.
+  ** - Sprite SE Extruder Ready:** Download the "SpriteSE" release to have a working plug-n-play firmware for the Sprite SE Extruder. Decreased motor current for cooler running extruder motor.
 </p>
 
 <p align="center">
