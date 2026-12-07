@@ -11,14 +11,13 @@
 </p>
 
 <p align="center">
-  Custom <strong>Marlin 2.1.x</strong> firmware for the <strong>Creality Ender 3 Neo</strong> upgraded with a <strong>BIGTREETECH SKR Mini E3 V3.0 (STM32G0B1RE)</strong> mainboard and <strong>CR Touch</strong> bed leveling.<br><br>
-  <strong>Features:</strong><br>
-  - <strong>Custom Graphics &amp; UI:</strong> New logos, better menus, and better organized menus.<br>
-  - <strong>Faster Homing &amp; Accurate Leveling:</strong> Increased homing motor speeds to be faster while staying safe, plus a 7&times;7 bed leveling grid for accurate meshes on flexible build plates.<br>
-  - <strong>Accurate PID Tuning:</strong> PID Autotuning runs 8 cycles for tighter thermal stability—especially helpful on modded printers where stock values are inaccurate.<br>
-  - <strong>Sprite SE Extruder Ready:</strong> Download the <code>Sprite-SE-Extruder</code> release for plug-and-play Sprite SE support (424.9 E-steps and reduced 550 mA motor current for cooler operation).
+  Custom <strong>Marlin 2.1.x</strong> firmware for the <strong>Creality Ender 3 Neo</strong> upgraded with a <strong>BIGTREETECH SKR Mini E3 V3.0 (STM32G0B1RE)</strong> mainboard and <strong>CR Touch</strong>  bed leveling.<br>
+  **Features:**
+  **- Custom Graphics & UI:** New Logos, Better Menus, Better organized menus.
+  **- Faster homing & Accurate leveling:** Increased homing motor speeds to be faster but still safe. Bed leveling has been increased to a 7x7 grid for more accurate meshes with flexible buildplates.
+  **- Accurate PID Tuning:** PID Autotuning uses more cycles to get very accurate variables, Especially good for modded printers, Since stock values will be inaccurate.
+  **- Sprite SE Extruder Ready:** Download the "SpriteSE" release to have a working plug-n-play firmware for the Sprite SE Extruder. Decreased motor current for cooler running extruder motor.
 </p>
-
 
 <p align="center">
 <strong>Ender 3 Neo:</strong><br>
@@ -60,6 +59,29 @@ Configured for **`CR10_STOCKDISPLAY`**, this compiled firmware works out of the 
 
 > **Using a BTT TFT35:** Connect the 10-pin ribbon cable from the SKR Mini E3 V3's **`EXP1`** port to the TFT's **`EXP3`** port. Press and hold the rotary encoder knob for **3 seconds** to switch from Touch Mode into **Marlin Mode** (to use Touch Mode, also connect the 5-pin TFT serial cable and ensure `SERIAL_PORT 1` / `SERIAL_PORT_2` are active in `Configuration.h`).
 
+## 🔌 Wiring & Fan Pinout (SKR Mini E3 V3.0)
+
+### 🌀 Cooling Fan Ports
+
+| Board Port / Terminal | MCU Pin | Standard Builds (`main` / `Sprite-SE-Extruder`) | Dual Part-Fan Builds (`Dual-Part-Cooling-Fans` / `+ Sprite SE`) |
+| :--- | :--- | :--- | :--- |
+| **Constant 24V Terminals** | `24V / GND` | Optional Hotend Heatsink Fan | **Hotend Heatsink Fan** *(Always-on)* |
+| **`FAN0`** | `PC6` | **Part Cooling Fan** (`M106`) | **Main Part Cooling Fan** (`M106 P0` / *Fan Speed*) |
+| **`FAN1`** | `PC7` | **Hotend Heatsink Fan** *(Auto > 50°C)* | **Controller Enclosure Fan** *(Auto when active)* |
+| **`FAN2`** | `PB15` | **Controller Enclosure Fan** *(Auto when active)* | **Secondary Part Cooling Fan** (`M106 P1` / *Fan Speed 2*) |
+
+> **Dual Part-Fan Slicer Tip:** For slicers that only output single-fan commands (`M106 S...`), add a post-processing **Search & Replace** script using Regular Expressions:  
+> **Search:** `M106 S(\d+)` → **Replace:** `M106 P0 S\1\nM106 P1 S\1`
+
+<img src="miniE3-v30-pinout.jpg" width="500" alt="Wiring Diagram" /> <img src="miniE3-v30-pinout dual.jpg" width="500" alt="Wiring Diagram" />
+
+### 📍 Probe, Endstops & Display Connections
+* **5-Pin CR Touch:** Plugged into the dedicated 5-pin **`Z-PROBE`** header (`PC14` signal with internal pull-up enabled; disconnect the stock Z-axis mechanical endstop switch).
+* **X & Y Endstops:** Stock 2-pin switches plugged into **`X-STOP`** (`PC0`) and **`Y-STOP`** (`PC1`).
+* **Stock Monochrome LCD (`CR10_STOCKDISPLAY`):** Single 10-pin ribbon cable connected to **`EXP1`** on the SKR Mini E3 V3.0.
+* **Stepper Motors (`X`, `Y`, `Z`, `E0`):** Stock Creality motor cables plug directly into their matching board headers (no wire swapping required, including with the **Sprite Extruder SE** extension cable).
+
+---
 
 
 ## 📐 Geometry & Probe Offsets
