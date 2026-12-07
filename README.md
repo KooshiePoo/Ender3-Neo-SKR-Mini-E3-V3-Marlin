@@ -65,7 +65,7 @@ Configured for **`CR10_STOCKDISPLAY`**, this compiled firmware works out of the 
 
 | Board Port / Terminal | MCU Pin | Standard Builds (`main` / `Sprite-SE-Extruder`) | Dual Part-Fan Builds (`Dual-Part-Cooling-Fans` / `+ Sprite SE`) |
 | :--- | :--- | :--- | :--- |
-| **Constant 24V Terminals** | `24V / GND` | Optional Hotend Heatsink Fan | **Hotend Heatsink Fan** *(Always-on)* |
+| **Constant 24V Terminals** | `24V / GND` |  | **Hotend Heatsink Fan** *(Always-on)* |
 | **`FAN0`** | `PC6` | **Part Cooling Fan** (`M106`) | **Main Part Cooling Fan** (`M106 P0` / *Fan Speed*) |
 | **`FAN1`** | `PC7` | **Hotend Heatsink Fan** *(Auto > 50°C)* | **Controller Enclosure Fan** *(Auto when active)* |
 | **`FAN2`** | `PB15` | **Controller Enclosure Fan** *(Auto when active)* | **Secondary Part Cooling Fan** (`M106 P1` / *Fan Speed 2*) |
