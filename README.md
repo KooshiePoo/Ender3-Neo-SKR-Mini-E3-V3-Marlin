@@ -73,7 +73,7 @@ Configured for **`CR10_STOCKDISPLAY`**, this compiled firmware works out of the 
 > **Dual Part-Fan Slicer Tip:** For slicers that only output single-fan commands (`M106 S...`), add a post-processing **Search & Replace** script using Regular Expressions:  
 > **Search:** `M106 S(\d+)` → **Replace:** `M106 P0 S\1\nM106 P1 S\1`
 
-<img src="miniE3-v30-pinout.jpg" width="500" alt="Wiring Diagram" />
+<img src="miniE3-v30-pinout.jpg" width="500" alt="Wiring Diagram" /> <img src="miniE3-v30-pinout dual.jpg" width="500" alt="Wiring Diagram" />
 
 ### 📍 Probe, Endstops & Display Connections
 * **5-Pin CR Touch:** Plugged into the dedicated 5-pin **`Z-PROBE`** header (`PC14` signal with internal pull-up enabled; disconnect the stock Z-axis mechanical endstop switch).
