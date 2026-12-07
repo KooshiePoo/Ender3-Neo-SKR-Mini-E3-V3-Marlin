@@ -49,3 +49,34 @@ jobs:
             - **Extruder:** Creality Sprite SE Direct Drive (`424.9` E-steps/mm, `550 mA` `E0_CURRENT`, `50 mm` filament change unload)
             - **Slicer Tip:** Lower retraction to **`0.8–1.2 mm` @ `35–45 mm/s`**.
             - **Post-Flash:** Run **Configuration → Restore Defaults**, **Store Settings**, then **CR Touch Wizard** & **Level Bed**.
+      - name: Publish Dual Fans Release
+        if: github.ref == 'refs/heads/Dual-Part-Cooling-Fans'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: dual-part-fans-release
+          name: Dual Part Cooling Fans Firmware Build
+          files: .pio/build/STM32G0B1RE_btt/firmware.bin
+          make_latest: false
+          body: |
+            ### Ender 3 Neo + SKR Mini E3 V3.0 (Dual Part-Cooling Fans)
+            - **Built from commit:** `${{ github.sha }}`
+            - **Fan Wiring:** Hotend Heatsink → **Constant 24V** | Main Part Fan → **`FAN0` (`PC6`)** | Controller Fan → **`FAN1` (`PC7`)** | Secondary Part Fan → **`FAN2` (`PB15`)**
+            - **Slicer Note:** Use `M106 P0` & `M106 P1` (or Search & Replace `M106 S(\d+)` → `M106 P0 S\1\nM106 P1 S\1` in single-fan slicers).
+            - **Post-Flash:** Run **Configuration → Restore Defaults**, **Store Settings**, then **CR Touch Wizard** & **Level Bed**.
+      - name: Publish Sprite SE + Dual Fans Release
+        if: github.ref == 'refs/heads/Dual-Part-Fans-Sprite-SE'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: sprite-se-dual-fans-release
+          name: Sprite SE + Dual Part Cooling Fans Firmware Build
+          files: .pio/build/STM32G0B1RE_btt/firmware.bin
+          make_latest: false
+          body: |
+            ### Ender 3 Neo + Sprite Extruder SE + Dual Part-Cooling Fans (SKR Mini E3 V3.0)
+            - **Built from commit:** `${{ github.sha }}`
+            - **Extruder:** Creality Sprite SE Direct Drive (`424.9` E-steps/mm, `550 mA` `E0_CURRENT`, `50 mm` filament change unload)
+            - **Fan Wiring:** Hotend Heatsink → **Constant 24V** | Main Part Fan → **`FAN0` (`PC6`)** | Controller Fan → **`FAN1` (`PC7`)** | Secondary Part Fan → **`FAN2` (`PB15`)**
+            - **Slicer Note:** Lower retraction to **`0.8–1.2 mm` @ `35–45 mm/s`** and use `M106 P0` & `M106 P1` for both part fans.
+            - **Post-Flash:** Run **Configuration → Restore Defaults**, **Store Settings**, then **CR Touch Wizard** & **Level Bed**.
+
+
