@@ -64,7 +64,7 @@ jobs:
             - **Slicer Note:** Use `M106 P0` & `M106 P1` (or Search & Replace `M106 S(\d+)` → `M106 P0 S\1\nM106 P1 S\1` in single-fan slicers).
             - **Post-Flash:** Run **Configuration → Restore Defaults**, **Store Settings**, then **CR Touch Wizard** & **Level Bed**.
       - name: Publish Sprite SE + Dual Fans Release
-        if: github.ref == 'refs/heads/Dual-Part-Fans-Sprite-SE'
+        if: github.ref == 'refs/heads/Dual-Part-Cooling-Fans-Sprite-SE'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: Dual-Part-Cooling-Fans-Sprite-SE-Release
