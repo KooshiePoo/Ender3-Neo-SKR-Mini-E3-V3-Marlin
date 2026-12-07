@@ -270,7 +270,7 @@
   #define PAUSE_PARK_RETRACT_LENGTH            2
   #define FILAMENT_CHANGE_UNLOAD_FEEDRATE     10
   #define FILAMENT_CHANGE_UNLOAD_ACCEL        25
-  #define FILAMENT_CHANGE_UNLOAD_LENGTH      400
+  #define FILAMENT_CHANGE_UNLOAD_LENGTH       50
   #define FILAMENT_CHANGE_SLOW_LOAD_FEEDRATE   6
   #define FILAMENT_CHANGE_SLOW_LOAD_LENGTH     0
   #define FILAMENT_CHANGE_FAST_LOAD_FEEDRATE   6
@@ -318,7 +318,7 @@
     #define Z_CHAIN_POS      -1
   #endif
   #if AXIS_IS_TMC_CONFIG(E0)
-    #define E0_CURRENT      650
+    #define E0_CURRENT      550
     #define E0_MICROSTEPS    16
     #define E0_RSENSE         0.11
     #define E0_CHAIN_POS     -1
